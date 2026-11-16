@@ -16,16 +16,16 @@ describe("ModuleRegistry.register", () => {
 
 	test("throws on duplicate namespace", () => {
 		const r = new ModuleRegistry();
-		r.register(spec("estate", {}));
-		expect(() => r.register(spec("estate", {}))).toThrow(/already registered: estate/);
+		r.register(spec("Pens", {}));
+		expect(() => r.register(spec("Pens", {}))).toThrow(/already registered: Pens/);
 	});
 
 	test("registers multiple distinct namespaces", () => {
 		const r = new ModuleRegistry();
 		r.register(spec("fathom", {}));
 		r.register(spec("geode", {}));
-		r.register(spec("estate", {}));
-		expect(r.namespaces().sort()).toEqual(["estate", "fathom", "geode"]);
+		r.register(spec("Pens", {}));
+		expect(r.namespaces().sort()).toEqual(["Pens", "fathom", "geode"]);
 	});
 
 	test("empty namespace is registrable (no tools)", () => {

@@ -2,7 +2,7 @@ import { describe, expect, test, beforeEach, afterEach } from "bun:test";
 import { mkdtempSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parsePorts, loadPens } from "../src/pen/estate";
+import { parsePorts, loadPens } from "../src/pen/Pens";
 
 describe("parsePorts — ports.env dialect", () => {
 	test("parses KEY=PORT lines", () => {

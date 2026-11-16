@@ -1,13 +1,13 @@
 /**
- * barn pen module — utility / estate-ops capability.
+ * barn pen module — utility / Pens-ops capability.
  *
- * Exposes the barn estate-ops script inventory (the ops tooling lane any pen
+ * Exposes the barn Pens-ops script inventory (the ops tooling lane any pen
  * can call). Injectable root so unit tests drive a throwaway dir.
  */
 import { existsSync, readdirSync } from 'node:fs'
 import type { ModuleRegistry } from '../registry.js'
 
-const SCRIPTS_ROOT = '/home/toxic/pens/barn/estate-ops/bin'
+const SCRIPTS_ROOT = '/home/toxic/pens/barn/Pens-ops/bin'
 
 /** List non-hidden executable-looking entries under an ops bin root. */
 export function listOpsScripts(path = SCRIPTS_ROOT): string[] {
@@ -21,10 +21,10 @@ export function listOpsScripts(path = SCRIPTS_ROOT): string[] {
 export function registerBarn(registry: ModuleRegistry): void {
 	registry.register({
 		namespace: 'barn',
-		description: 'barn pen: estate-ops tooling surface',
+		description: 'barn pen: Pens-ops tooling surface',
 		tools: {
 			'scripts.list': {
-				description: 'List the estate-ops scripts available under the barn bin root',
+				description: 'List the Pens-ops scripts available under the barn bin root',
 				handler: async () => ({ content: [{ type: 'text', text: JSON.stringify(listOpsScripts()) }] }),
 			},
 		},

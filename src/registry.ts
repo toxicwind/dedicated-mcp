@@ -3,7 +3,7 @@
  *
  * ANY pen capability can be registered as a `Module` here — one namespace,
  * any number of tools. The MCP server exposes every tool as
- * `<namespace>/<name>` so no two pens ever collide and the whole estate is
+ * `<namespace>/<name>` so no two pens ever collide and the whole Pens is
  * reachable through ONE endpoint (dedicated.mildlyawesome.com).
  */
 import type { Tool } from '@modelcontextprotocol/sdk/types.js'
@@ -21,7 +21,7 @@ export type ToolHandler = (
 ) => Promise<{ content: Array<{ type: 'text'; text: string }> }>
 
 export interface ModuleSpec {
-  /** Pen-scoped namespace, e.g. 'fathom', 'estate', 'geode'. */
+  /** Pen-scoped namespace, e.g. 'fathom', 'Pens', 'geode'. */
   namespace: string
   description: string
   tools: Record<string, { description: string; handler: ToolHandler }>

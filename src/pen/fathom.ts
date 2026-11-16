@@ -2,7 +2,7 @@
  * fathom pen module — example of the universal per-pen seam.
  *
  * Registers fathom's strudel sample-bank capability as a module. THIS file is
- * the template: any pen (estate, geode, forge, ...) adds `src/pen/<pen>.ts`
+ * the template: any pen (Pens, geode, forge, ...) adds `src/pen/<pen>.ts`
  * that calls `registry.register()` and imports it from `src/pen/index.ts`.
  */
 import type { ModuleRegistry } from '../registry.js'

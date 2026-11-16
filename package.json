@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Universal modular MCP for the whole estate — register ANY pen capability as a callable module. Live at dedicated.mildlyawesome.com",
+  "description": "Universal modular MCP for the whole Pens — register ANY pen capability as a callable module. Live at dedicated.mildlyawesome.com",
   "bin": {
     "dedicated-mcp": "dist/index.js"
   },

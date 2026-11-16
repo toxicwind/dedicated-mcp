@@ -6,7 +6,7 @@
  * `products.registry.json` (authoritative product list) or a `products/` dir.
  * Every discoverable pen gets a generic `<pen>/products.list` /
  * `<pen>/products.status` module, plus any bespoke typed factory, so the whole
- * estate is reachable through ONE dedicated-mcp endpoint — dynamically, never
+ * Pens is reachable through ONE dedicated-mcp endpoint — dynamically, never
  * hand-picked.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
@@ -21,7 +21,7 @@ import { registerToolkit } from './toolkit.js'
 
 const PENS_ROOT = '/home/toxic/pens'
 const SKIP_PENS: Record<string, boolean> = {
-  estate: true, // control-plane: never a callable namespace
+  Pens: true, // control-plane: never a callable namespace
   pens: true, // coordinator superproject
   backups: true,
   archive: true,
@@ -29,7 +29,7 @@ const SKIP_PENS: Record<string, boolean> = {
   wip: true,
   tmp: true,
 }
-const BESPOKE: Record<string, boolean> = { fathom: true, geode: true, estate: true, barn: true, forge: true, toolkit: true }
+const BESPOKE: Record<string, boolean> = { fathom: true, geode: true, Pens: true, barn: true, forge: true, toolkit: true }
 
 export function listPens(root = PENS_ROOT): string[] {
   let top: string[] = []

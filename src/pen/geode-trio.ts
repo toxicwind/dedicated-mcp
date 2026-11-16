@@ -3,7 +3,7 @@
  *
  * trio (geode pen's bun kernel) runs a persistent analysis cell against any
  * repo. Registering it here proves the universal seam: one module per pen,
- * namespaced tools, whole estate reachable via dedicated-mcp.
+ * namespaced tools, whole Pens reachable via dedicated-mcp.
  *
  * Handlers run through Effect so a failed exec returns as a tool RESULT (a
  * text node) instead of throwing out of the MCP request.
@@ -59,7 +59,7 @@ export function registerTrio(registry: ModuleRegistry): void {
     description: 'geode pen: trio repo-analysis kernel (git state, tracked tree)',
     tools: {
       'repo.state': {
-        description: 'HEAD short id + dirty-file count of a repo. Pass repoPath (default: estate).',
+        description: 'HEAD short id + dirty-file count of a repo. Pass repoPath (default: Pens).',
         handler: stat,
       },
       'repo.tree': {

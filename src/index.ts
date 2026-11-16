@@ -1,9 +1,9 @@
 /**
- * dedicated-mcp — a UNIVERSAL modular MCP server for the whole estate.
+ * dedicated-mcp — a UNIVERSAL modular MCP server for the whole Pens.
  *
  * Every pen capability registers as a `Module` (see registry.ts). Each module
  * contributes tools, namespaced `<namespace>/<name>` so no two pens collide and
- * the whole estate is reachable through ONE endpoint
+ * the whole Pens is reachable through ONE endpoint
  * (dedicated.mildlyawesome.com). No hardcoded pen list: `registerModule()` is
  * the universal seam any product/skill can use.
  */

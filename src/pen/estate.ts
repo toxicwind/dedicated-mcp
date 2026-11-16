@@ -1,14 +1,14 @@
 /**
- * estate pen module — universal control-plane ops.
+ * Pens pen module — universal control-plane ops.
  *
- * Exposes the estate SSOT surfaces any environment needs: the live
- * ports-registry (pens/estate/config/ports.env — the numeric Port SSOT that
+ * Exposes the Pens SSOT surfaces any environment needs: the live
+ * ports-registry (pens/Pens/config/ports.env — the numeric Port SSOT that
  * every daemon binds) and the pen inventory. Read-only, data-framed.
  */
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import type { ModuleRegistry } from '../registry.js'
 
-const PORTS_ENV = '/home/toxic/pens/estate/config/ports.env'
+const PORTS_ENV = '/home/toxic/pens/Pens/config/ports.env'
 const PENS_ROOT = '/home/toxic/pens'
 
 /** Parse the ports.env format (KEY=PORT[# comment]) into a key->value map. */
@@ -50,11 +50,11 @@ export function loadPens(path = PENS_ROOT): Array<{ pen: string; products: numbe
 
 export function registerEstate(registry: ModuleRegistry): void {
   registry.register({
-    namespace: 'estate',
-    description: 'estate pen: ports SSOT + pen inventory (control-plane ops)',
+    namespace: 'Pens',
+    description: 'Pens pen: ports SSOT + pen inventory (control-plane ops)',
     tools: {
       'ports.list': {
-        description: 'Return the estate Port SSOT (pens/estate/config/ports.env) as key->port JSON',
+        description: 'Return the Pens Port SSOT (pens/Pens/config/ports.env) as key->port JSON',
         handler: async () => {
           return { content: [{ type: 'text', text: JSON.stringify(loadPorts()) }] }
         },
