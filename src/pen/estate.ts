@@ -48,7 +48,7 @@ export function loadPens(path = PENS_ROOT): Array<{ pen: string; products: numbe
   return pens.sort((a, b) => a.pen.localeCompare(b.pen))
 }
 
-export function registerEstate(registry: ModuleRegistry): void {
+export function registerPens(registry: ModuleRegistry): void {
   registry.register({
     namespace: 'Pens',
     description: 'Pens pen: ports SSOT + pen inventory (control-plane ops)',

@@ -14,10 +14,11 @@ import { join } from 'node:path'
 import type { ModuleRegistry } from '../registry.js'
 import { registerFathom } from './fathom.js'
 import { registerTrio } from './geode-trio.js'
-import { registerEstate } from './estate.js'
+import { registerPens } from './estate.js'
 import { registerBarn } from './barn.js'
 import { registerForge } from './forge.js'
 import { registerToolkit } from './toolkit.js'
+import { registerAesthetik } from './aesthetik.js'
 
 const PENS_ROOT = '/home/toxic/pens'
 const SKIP_PENS: Record<string, boolean> = {
@@ -87,10 +88,11 @@ export function readProducts(pen: string, root = PENS_ROOT): string[] {
 export function registerPenModules(registry: ModuleRegistry, pensRoot = PENS_ROOT): void {
   registerFathom(registry)
   registerTrio(registry)
-  registerEstate(registry)
+  registerPens(registry)
   registerBarn(registry)
   registerForge(registry)
   registerToolkit(registry)
+  registerAesthetik(registry)
 
   for (const pen of listPens(pensRoot)) {
     if (BESPOKE[pen]) continue

@@ -2,7 +2,7 @@ import { describe, expect, test, beforeEach, afterEach } from "bun:test";
 import { mkdtempSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parsePorts, loadPens } from "../src/pen/Pens";
+import { parsePorts, loadPens } from "../src/pen/estate";
 
 describe("parsePorts — ports.env dialect", () => {
 	test("parses KEY=PORT lines", () => {
@@ -17,7 +17,7 @@ describe("parsePorts — ports.env dialect", () => {
 	});
 
 	test("skips non-numeric values and blank/comment lines", () => {
-		const out = parsePorts("# header\n\nHERD_PORT=25100\nNAME=bornite\n");
+		const out = parsePorts("# header\n\nHERD_PORT=25100\nNAME=local\n");
 		expect(out.HERD_PORT).toBe(25100);
 		expect(out.NAME).toBeUndefined();
 	});
